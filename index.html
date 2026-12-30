@@ -136,9 +136,53 @@ Play Together. Compete Together. Win Together.<br>
 </footer>
 
 <script>
-document.getElementById('registration').addEventListener('submit',function(e){
-e.preventDefault();
-alert('Registration demo received! Online registration will be activated after backend setup.');
+const SUPABASE_URL = "https://cciumroziwgtmhtiffak.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_KxqYW2KjRoXZQZc7LQ7HnA_bUWYWY03";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("registration").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const form = e.target;
+  const data = new FormData(form);
+
+  const registration = {
+    captain_name: data.get("captain"),
+    whatsapp_number: data.get("phone"),
+    game: data.get("game"),
+    team_name: data.get("team"),
+    entry_type: data.get("entry"),
+    player_ids: data.get("players"),
+    status: "pending"
+  };
+
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+    const { error } = await db
+      .from("registrations")
+      .insert([registration]);
+
+    if (error) throw error;
+
+    alert("Registration submitted successfully! Await admin approval.");
+    form.reset();
+
+  } catch (error) {
+    console.error(error);
+    alert("Registration failed: " + error.message);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "SUBMIT REGISTRATION";
+  }
 });
 </script>
 </body>
