@@ -136,9 +136,9 @@ Play Together. Compete Together. Win Together.<br>
 </footer>
 
 <script>
-const SUPABASE_URL = "https://cciumroziwgtmhtiffak.supabase.co";
+const SUPABASE_URL = "https://whwquegwbvwtrorkhjzl.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_KxqYW2KjRoXZQZc7LQ7HnA_bUWYWY03";
+const SUPABASE_KEY = "sb_publishable_obE0XX_-gLpXrHn1EVmVzw_t8xJlmgb";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -151,15 +151,19 @@ document.getElementById("registration").addEventListener("submit", async (e) => 
   const form = e.target;
   const data = new FormData(form);
 
-  const registration = {
+  
+const registration = {
     captain_name: data.get("captain"),
-    whatsapp_number: data.get("phone"),
+    captain_phone: data.get("phone"),
     game: data.get("game"),
     team_name: data.get("team"),
-    entry_type: data.get("entry"),
-    player_ids: data.get("players"),
+    player_details: {
+        player_ids: data.get("players"),
+        entry_type: data.get("entry")
+    },
     status: "pending"
-  };
+};
+
 
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
